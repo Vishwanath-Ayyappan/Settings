@@ -144,6 +144,8 @@ final class SettingsTabViewController: NSViewController, SettingsStyleController
 			to: toViewController,
 			options: options
 		) { [self] in
+			(window as? UserInteractionPausableWindow)?.isUserInteractionEnabled = true
+
 			if
 		   		isAnimated,
 		   		let toolbarItemStyleViewController = settingsStyleController as? ToolbarItemStyleViewController
@@ -172,6 +174,8 @@ final class SettingsTabViewController: NSViewController, SettingsStyleController
 		])
 
 		if isAnimated {
+			(window as? UserInteractionPausableWindow)?.isUserInteractionEnabled = false
+
 			NSAnimationContext.runAnimationGroup({ context in
 				context.allowsImplicitAnimation = true
 				context.duration = 0.25
